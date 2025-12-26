@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    .calculator {
+      width: 320px;
+      background: #1e1e2f;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      padding: 16px;
+    }
+    .display {
+      background: #000;
+      color: #0f0;
+      font-size: 2rem;
+      text-align: right;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 16px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #2a2a40;
+      color: #fff;
+      transition: transform 0.1s, background 0.2s;
+    }
+    button:hover { background: #3a3a5c; }
+    button:active { transform: scale(0.95); }
+    .operator { background: #ff9500; }
+    .operator:hover { background: #e08900; }
+    .equal {
+      grid-column: span 2;
+      background: #34c759;
+    }
+    .equal:hover { background: #28a745; }
+    .clear { background: #ff3b30; }
+    .clear:hover { background: #d32f2f; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button class="clear" data-value="C">C</button>
+      <button data-value="/" class="operator">÷</button>
+      <button data-value="*" class="operator">×</button>
+      <button data-value="-" class="operator">−</button>
+
+      <button data-value="7">7</button>
+      <button data-value="8">8</button>
+      <button data-value="9">9</button>
+      <button data-value="+" class="operator">+</button>
+
+      <button data-value="4">4</button>
+      <button data-value="5">5</button>
+      <button data-value="6">6</button>
+      <button data-value=".">.</button>
+
+      <button data-value="1">1</button>
+      <button data-value="2">2</button>
+      <button data-value="3">3</button>
+      <button class="equal" data-value="=">=</button>
+
+      <button data-value="0">0</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const buttons = document.querySelectorAll('button');
+    let currentInput = '';
+
+    function updateDisplay(value) {
+      display.textContent = value || '0';
+    }
+
+    function calculate() {
+      try {
+        currentInput = eval(currentInput).toString();
+        updateDisplay(currentInput);
+      } catch {
+        updateDisplay('Error');
+        currentInput = '';
+      }
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => handleInput(button.dataset.value));
+    });
+
+    function handleInput(value) {
+      if (value === 'C') {
+        currentInput = '';
+        updateDisplay('0');
+        return;
+      }
+      if (value === '=') {
+        calculate();
+        return;
+      }
+      currentInput += value;
+      updateDisplay(currentInput);
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      const allowedKeys = '0123456789+-*/.';
+      if (allowedKeys.includes(e.key)) {
+        handleInput(e.key);
+      } else if (e.key === 'Enter') {
+        handleInput('=');
+      } else if (e.key === 'Backspace') {
+        currentInput = currentInput.slice(0, -1);
+        updateDisplay(currentInput);
+      } else if (e.key.toLowerCase() === 'c') {
+        handleInput('C');
+      }
+    });
+  </script>
+</body>
+</html>
